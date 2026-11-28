@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIO VISUALS | VFX &amp; 3D Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Outfit:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--c1:255,85,102;--c2:200,24,43;--c3:255,59,78;--d:44,14,22;--bg:#070508;--ink:#F7EFEA;--mute:#B7A5A8;--gold:#F2D6A2;--sky:rgb(var(--c1));--hue:0deg;--e:cubic-bezier(.2,.7,.2,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:400 1rem/1.55 Outfit,system-ui,"Segoe UI",sans-serif;min-height:100vh;background:radial-gradient(60% 45% at 85% 0%,rgba(var(--c2),.45),transparent 70%),radial-gradient(55% 45% at 0% 100%,rgba(var(--c1),.25),transparent 70%),var(--bg)}
+#spot{position:fixed;inset:0;pointer-events:none;z-index:0;filter:hue-rotate(var(--hue));background:radial-gradient(200px circle at var(--x,70%) var(--y,20%),rgba(242,214,162,.2),rgba(var(--c3),.1) 45%,transparent 72%)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding:0 18px;filter:hue-rotate(var(--hue))}
+#film,#vig,#leak{position:fixed;inset:0;pointer-events:none}
+#film{z-index:3;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(4) infinite}
+@keyframes grain{25%{background-position:-40px 30px}50%{background-position:30px -50px}75%{background-position:-20px -30px}}
+#vig{z-index:2;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6))}
+#leak{z-index:2;mix-blend-mode:screen;opacity:.5;background:linear-gradient(115deg,transparent 30%,rgba(255,140,60,.22) 45%,rgba(var(--c3),.28) 52%,transparent 66%) -60% 0/60% 100% no-repeat;animation:leak 9s ease-in-out infinite}
+@keyframes leak{to{background-position:190% 0}}
+h1,h2,.logo{font-family:Syne,sans-serif;font-weight:800}
+.mono,.btn,nav a,small{font-family:"Space Grotesk",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 14px;border-radius:999px;border:1px solid rgba(var(--c1),.3);background:rgba(var(--d),.38);backdrop-filter:blur(16px);letter-spacing:.08em;text-decoration:none;color:inherit}
+.mark{width:20px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--sky),rgb(var(--c2)));transform:rotate(45deg);box-shadow:0 0 18px rgba(var(--c1),.7);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(405deg)}}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1px solid transparent;transition:.25s}
+nav a:hover{color:var(--ink);border-color:rgba(var(--c1),.45);background:rgba(var(--c1),.1)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;color:#fff;font-weight:700;letter-spacing:.05em;text-decoration:none;background:linear-gradient(135deg,var(--sky),rgb(var(--c2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 28px -12px rgb(var(--c2));transition:scale .15s}
+.btn:active{scale:.95}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(var(--c1),.3);box-shadow:none}
+.win{position:relative;overflow:clip;border-radius:38px;border:1px solid rgba(var(--c1),.3);background:linear-gradient(160deg,rgba(255,255,255,.15),transparent 30%),rgba(var(--d),.38);backdrop-filter:blur(9px) saturate(1.7);box-shadow:0 50px 90px -40px rgba(var(--c2),.8),inset 0 1px 0 rgba(255,255,255,.45);animation:rise .9s var(--e) both}
+.win::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--sky),transparent) -40% 0/40% 100% no-repeat;animation:sweep 5s linear infinite}
+@keyframes sweep{to{background-position:140% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(32px);filter:blur(10px)}}
+.wbar{padding:14px 24px;border-bottom:1px solid rgba(var(--c1),.18);display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;border:1px solid var(--sky);color:var(--sky);font:500 .7rem "Space Grotesk";letter-spacing:.14em;text-transform:uppercase}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;scale:.6}}
+.main{position:relative;padding:28px}
+.main::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(var(--c1),.055) 1px,transparent 1px) 0 0/38px 38px,linear-gradient(90deg,rgba(var(--c1),.055) 1px,transparent 1px) 0 0/38px 38px;mask:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
+.main>*{position:relative}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:8px;align-items:center}
+.eyebrow{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(var(--c1),.3);font:600 .7rem "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:.01em;margin:0;text-transform:uppercase;background:linear-gradient(95deg,#fff,var(--sky) 55%,rgb(var(--c2)));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.sub1{font:600 clamp(1.1rem,3vw,1.5rem) Syne;margin:18px 0 6px}
+.sub2{color:var(--mute);max-width:46ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.stage{position:relative;height:400px;display:grid;place-items:center;perspective:900px}
+.stage::before{content:"";position:absolute;inset:6% 4%;background:radial-gradient(closest-side,rgba(var(--c3),.34),transparent 72%);filter:blur(18px)}
+.cube{position:relative;width:140px;height:140px;transform-style:preserve-3d;animation:cube 14s linear infinite}
+.cube i{position:absolute;inset:0;border:2px solid var(--sky);border-radius:14px;background:linear-gradient(160deg,rgba(var(--c2),.45),rgba(10,4,6,.7));box-shadow:0 0 30px -6px var(--sky),inset 0 0 30px rgba(var(--c1),.25)}
+.cube i:nth-child(1){transform:translateZ(70px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(70px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(70px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(70px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(70px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(70px)}
+@keyframes cube{to{transform:rotateX(360deg) rotateY(360deg)}}
+.orbit{position:absolute;width:300px;height:300px;border-radius:50%;border:1px dashed rgba(var(--c1),.4);animation:orb 26s linear infinite}
+.orbit::after{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 16px var(--sky)}
+@keyframes orb{to{transform:rotate(360deg)}}
+.schip{position:absolute;padding:8px 14px;border-radius:999px;border:1px solid rgba(var(--c1),.3);background:rgba(14,6,10,.62);backdrop-filter:blur(12px);font:600 .68rem "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;animation:fl 5s ease-in-out infinite}
+.schip.a{left:0;top:12%}.schip.b{right:0;bottom:10%;animation-delay:-2.5s}
+@keyframes fl{50%{translate:0 -6px}}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin:56px 0 6px;background:linear-gradient(95deg,#fff,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);margin:0 0 20px}
+.caps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.caps li,.skills span{padding:16px;border-radius:28px;border:1px solid rgba(var(--c1),.18);background:rgba(255,255,255,.04);backdrop-filter:blur(22px) saturate(1.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 22px 40px -22px #000;transition:.25s}
+.caps li:hover{translate:0 -3px;border-color:var(--sky)}
+small{display:block;margin-bottom:6px;font-weight:700;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.tile{position:relative;aspect-ratio:16/10;border-radius:30px;overflow:hidden;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(135deg,rgb(var(--c2)),#1a0509);box-shadow:0 3px 0 rgb(92,14,24),0 18px 30px -8px rgba(0,0,0,.85),0 0 26px -4px rgba(var(--c3),.5);transition:scale .25s}
+.tile:hover{scale:1.03}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;background:conic-gradient(from var(--a),transparent 0 50%,rgba(var(--c3),.5) 70%,rgb(var(--c3)) 84%,#ffe1dc 92%,transparent 97%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:rim 5s linear infinite}
+@keyframes rim{to{--a:360deg}}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font:600 .95rem Outfit;background:linear-gradient(transparent,rgba(8,3,5,.9))}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:10px 18px;border-radius:999px;font-size:.9rem}
+.link{margin-top:28px;padding:26px;border-radius:34px;border:1px solid rgba(var(--c1),.3);background:linear-gradient(135deg,rgba(var(--c2),.28),rgba(var(--c1),.08))}
+.link h2{margin:0 0 8px}.link p{margin:0 0 18px;color:var(--mute)}
+footer{padding:28px 0 48px;color:var(--mute);text-align:center;font-size:.9rem}
+footer label{display:inline-flex;gap:10px;align-items:center;margin-top:10px}
+.rv{opacity:0;transform:translateY(26px);filter:blur(8px);transition:.8s var(--e)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.stage{height:340px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div id="spot"></div><div id="vig"></div><div id="leak"></div><div id="film"></div>
+<div class="wrap">
+<header>
+<a class="logo" href="#home"><i class="mark"></i>RIO VISUALS</a>
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="win">
+<div class="wbar"><b class="logo" style="border:0;padding:0;background:none;backdrop-filter:none">RIO VISUALS</b><span class="pill">Open for projects</span></div>
+<main class="main">
+<div id="home" class="hero">
+<div class="rv">
+<span class="eyebrow">VFX &amp; 3D Editor</span>
+<h1>RIO VISUALS</h1>
+<p class="sub1">Visuals with a pulse.</p>
+<p class="sub2">Compositing, 3D modelling, animation and visual effects for films, ads and digital content.</p>
+<div class="cta"><a class="btn" href="#contact">Hire me</a><a class="btn ghost" href="#work">View work</a></div>
+</div>
+<div class="stage" aria-hidden="true"><div class="orbit"></div><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="schip a">3D Modelling</span><span class="schip b">Compositing &amp; VFX</span></div>
+</div>
+<ul class="caps">
+<li class="rv"><small>VFX</small>Shots that sell the impossible.</li>
+<li class="rv"><small>3D</small>Models built with care, lit with intent.</li>
+<li class="rv"><small>Edit</small>Clean cuts, strong pacing.</li>
+<li class="rv"><small>Delivery</small>On time, in the format you need.</li>
+</ul>
+<div id="work"><h2 class="rv">Selected Work</h2><p class="lead">Replace these tiles with your real renders and reels.</p>
+<div class="grid">
+<div class="tile rv">🎬<span>Reels Work</span></div>
+<div class="tile rv">🧊<span>3D Product Render</span></div>
+<div class="tile rv">🔥<span>FX Simulation</span></div>
+<div class="tile rv">🚀<span>Motion Graphics</span></div>
+<div class="tile rv">🧍<span>Character Model</span></div>
+<div class="tile rv">🌆<span>Environment Design</span></div>
+</div></div>
+<div id="skills"><h2 class="rv">Skills &amp; Tools</h2>
+<div class="skills rv"><span>After Effects</span><span>Photoshop</span><span>3D Blender</span></div></div>
+<div id="contact" class="link rv"><h2>Let’s work together</h2><p>Share your idea and I’ll turn it into visuals. riovisuals.vfx@gmail.com</p><a class="btn" href="mailto:riovisuals.vfx@gmail.com">Send an email</a></div>
+</main>
+</section>
+<footer>© 2026 RIO VISUALS<br><label>Colour <input type="range" id="hue" min="0" max="360" value="0" aria-label="Colour hue"></label></footer>
+</div>
+<script>
+var r=document.documentElement,s=r.style;
+addEventListener('pointermove',function(e){s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
+document.getElementById('hue').addEventListener('input',function(e){s.setProperty('--hue',e.target.value+'deg')});
+var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+</script>
+</body>
+</html>
